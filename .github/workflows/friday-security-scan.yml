@@ -8,8 +8,8 @@ name: Friday Multi-Repo Security Scan
 #  - push: automatic scan of this repo whenever code is pushed to main/dev
 on:
   schedule:
-    - cron: "0 4 * * 5"   # Fri 04:00 UTC — adjust for your timezone
-    # - cron: "*/5 * * * *"   # <-- uncomment for 5-min testing, comment out above
+    #- cron: "0 4 * * 5"   # Fri 04:00 UTC — adjust for your timezone
+    - cron: "*/5 * * * *"   # <-- uncomment for 5-min testing, comment out above
   workflow_dispatch:
     inputs:
       org:
