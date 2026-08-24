@@ -1,0 +1,34 @@
+
+BEGIN:VCALENDAR
+PRODID:-//Microsoft Corporation//Outlook 16.0 MIMEDIR//EN
+VERSION:2.0
+METHOD:PUBLISH
+X-MS-OLK-FORCEINSPECTOROPEN:TRUE
+BEGIN:VEVENT
+CLASS:PUBLIC
+UID:92469a28-9e2c-4d73-9fab-6902a9dbba9e@ccp
+DTSTAMP:20260310T222545Z
+CREATED:20260310T222545Z
+LAST-MODIFIED:20260226T222545Z
+DTSTART:20260806T150000Z
+DTEND:20260806T160000Z
+SUMMARY;LANGUAGE=en-us: What&#39;s New in Azure Firewall
+LOCATION:Teams Town Hall
+URL:https://aka.ms/WhatsNewinAzureFirewall/JoinNow
+DESCRIPTION:Thank you for signing up for the Microsoft Product Webinar webinar on\nWhat&#39;s New in Azure Firewall \n\nWEBINAR DESCRIPTION\n<p>As network architectures grow more distributed and threat landscapes more dynamic, organizations need a cloud-native firewall that keeps pace with both modern workload patterns and adversary techniques. Azure Firewall continues to evolve to meet the needs of network and security teams managing hybrid environments, multi-region deployments, and increasingly complex east-west and north-south traffic flows. In this webinar, we will explore the latest enhancements to Azure Firewall covering new policy and rule management capabilities, improvements that expand protocol and traffic inspection coverage, and deeper integrations across the Azure security ecosystem to streamline operations. Whether you are standardizing perimeter protection across a global Azure footprint or modernizing segmentation for business-critical workloads, this session will bring you up to speed on what&#39;s new and how these improvements can simplify and strengthen your day-to-day network security operations.</p>\n\nPRESENTERS\nSai Prasanna Kishor   \n\nWHEN\nThursday August 6, 2026 at 11:00 AM\n\nWHERE\nTeams Town Hall: <a href="https://aka.ms/WhatsNewinAzureFirewall/JoinNow">Join here</a>\n\nTo stay informed about future webinars and other events, join our Security Community at https://aka.ms/SecurityCommunity.\n\nWe hope you will join us!
+X-ALT-DESC;FMTTYPE=text/html:<html><body style="margin:0;padding:0;font-family:Segoe UI,Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">  <tr>    <td align="center" style="padding:16px 12px;">      <table role="presentation" width="700" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:1px solid #e5e5e5;">        <tr>          <td align="center" style="padding:14px 18px 18px 18px;">            <div style="font-size:18px;line-height:26px;">Thank you for signing up for the</div>            <div style="font-size:18px;line-height:26px;font-weight:700;">Microsoft Threat Protection Webinar</div>            <div style="font-size:18px;line-height:26px;font-weight:700;">What&#39;s New in Azure Firewall </div>          </td>        </tr>        <tr>          <td style="padding:0 18px 18px 18px;">            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">              <tr>                <td valign="top" width="50%" style="padding-right:12px;">                  <div style="font-size:11px;font-weight:700;letter-spacing:.3px;">WEBINAR DESCRIPTION</div>                  <div style="font-size:12px;line-height:18px;margin-top:6px;"><p>As network architectures grow more distributed and threat landscapes more dynamic, organizations need a cloud-native firewall that keeps pace with both modern workload patterns and adversary techniques. Azure Firewall continues to evolve to meet the needs of network and security teams managing hybrid environments, multi-region deployments, and increasingly complex east-west and north-south traffic flows. In this webinar, we will explore the latest enhancements to Azure Firewall covering new policy and rule management capabilities, improvements that expand protocol and traffic inspection coverage, and deeper integrations across the Azure security ecosystem to streamline operations. Whether you are standardizing perimeter protection across a global Azure footprint or modernizing segmentation for business-critical workloads, this session will bring you up to speed on what&#39;s new and how these improvements can simplify and strengthen your day-to-day network security operations.</p>                  </div>                  <div style="height:14px;"></div>                  <div style="font-size:11px;font-weight:700;letter-spacing:.3px;">PRESENTERS</div>                  <div style="font-size:12px;line-height:18px;margin-top:6px;">Sai Prasanna Kishor                     </div>                </td>                <td valign="top" width="50%" style="background:#D9D9D9;padding:12px;">                  <div style="font-size:11px;font-weight:700;letter-spacing:.3px;">WHEN</div>                  <div style="font-size:12px;line-height:18px;margin-top:6px;font-weight:700;">Thursday August 6, 2026 at 11:00 AM                  </div>                  <div style="height:14px;"></div>                  <br>                  <div style="font-size:11px;font-weight:700;letter-spacing:.3px;">WHERE</div>                  <div style="font-size:12px;line-height:18px;margin-top:6px;">                    Teams Town Hall:                     <a href="https://aka.ms/WhatsNewinAzureFirewall/JoinNow">Click here to join</a>                  </div>                </td>              </tr>            </table>          </td>        </tr>        <tr>          <td style="padding:0 18px 12px 18px;font-size:12px;line-height:18px;">            To stay informed about future webinars and other events, join our Security Community at             <a href="https://aka.ms/SecurityCommunity">https://aka.ms/SecurityCommunity</a>.          </td>        </tr>        <tr>          <td style="padding:0 18px 18px 18px;font-size:12px;line-height:18px;">We hope you will join us!</td>        </tr> <tr>          <td style="padding:0 18px 18px 18px;font-size:12px;line-height:18px;">This event may be recorded and shared publicly with others, including Microsoft’s global customers, partners, employees, and service providers. The recording may include your name and any questions you submit to Q&A.</td>        </tr>      </table>    </td>  </tr></table></body></html>
+PRIORITY:5
+SEQUENCE:0
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+X-MICROSOFT-DISALLOW-COUNTER:FALSE
+X-MS-OLK-AUTOFILLLOCATION:FALSE
+X-MS-OLK-CONFTYPE:0
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+END:VALARM
+END:VEVENT
+END:VCALENDAR

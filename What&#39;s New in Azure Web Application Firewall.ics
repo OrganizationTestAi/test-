@@ -1,0 +1,34 @@
+
+BEGIN:VCALENDAR
+PRODID:-//Microsoft Corporation//Outlook 16.0 MIMEDIR//EN
+VERSION:2.0
+METHOD:PUBLISH
+X-MS-OLK-FORCEINSPECTOROPEN:TRUE
+BEGIN:VEVENT
+CLASS:PUBLIC
+UID:fb4f24a1-ed86-40fb-8946-637889f9ea00@ccp
+DTSTAMP:20260310T222545Z
+CREATED:20260310T222545Z
+LAST-MODIFIED:20260226T222545Z
+DTSTART:20260827T150000Z
+DTEND:20260827T160000Z
+SUMMARY;LANGUAGE=en-us: What&#39;s New in Azure Web Application Firewall
+LOCATION:Teams Town Hall
+URL:https://aka.ms/WhatsNewinAzureWebApplicationFirewall/JoinNow
+DESCRIPTION:Thank you for signing up for the Microsoft Product Webinar webinar on\nWhat&#39;s New in Azure Web Application Firewall \n\nWEBINAR DESCRIPTION\n<p>Web applications remain primary entry points for attackers, and organizations need a Web Application Firewall that adapts as quickly as the threats targeting their workloads. Azure Web Application Firewall continues to evolve to meet the needs of modern application security teams defending against an expanding mix of OWASP-class attacks, automated abuse, and business logic threats across diverse hosting models. In this webinar, we will explore the latest enhancements to Azure WAF - covering new detection and rule capabilities that improve protection accuracy, tuning and exclusion improvements that reduce false positives without weakening coverage, expanded visibility and analytics that accelerate investigation. Whether you are securing customer-facing web apps or managing WAF policies at scale, this session will bring you up to speed on what&#39;s new and how these improvements can simplify and strengthen your application protection strategy.</p>\n\nPRESENTERS\nAndrew Mathu\n\nWHEN\nThursday August 27, 2026 at 11:00 AM\n\nWHERE\nTeams Town Hall: <a href="https://aka.ms/WhatsNewinAzureWebApplicationFirewall/JoinNow">Join here</a>\n\nTo stay informed about future webinars and other events, join our Security Community at https://aka.ms/SecurityCommunity.\n\nWe hope you will join us!
+X-ALT-DESC;FMTTYPE=text/html:<html><body style="margin:0;padding:0;font-family:Segoe UI,Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">  <tr>    <td align="center" style="padding:16px 12px;">      <table role="presentation" width="700" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:1px solid #e5e5e5;">        <tr>          <td align="center" style="padding:14px 18px 18px 18px;">            <div style="font-size:18px;line-height:26px;">Thank you for signing up for the</div>            <div style="font-size:18px;line-height:26px;font-weight:700;">Microsoft Threat Protection Webinar</div>            <div style="font-size:18px;line-height:26px;font-weight:700;">What&#39;s New in Azure Web Application Firewall </div>          </td>        </tr>        <tr>          <td style="padding:0 18px 18px 18px;">            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">              <tr>                <td valign="top" width="50%" style="padding-right:12px;">                  <div style="font-size:11px;font-weight:700;letter-spacing:.3px;">WEBINAR DESCRIPTION</div>                  <div style="font-size:12px;line-height:18px;margin-top:6px;"><p>Web applications remain primary entry points for attackers, and organizations need a Web Application Firewall that adapts as quickly as the threats targeting their workloads. Azure Web Application Firewall continues to evolve to meet the needs of modern application security teams defending against an expanding mix of OWASP-class attacks, automated abuse, and business logic threats across diverse hosting models. In this webinar, we will explore the latest enhancements to Azure WAF - covering new detection and rule capabilities that improve protection accuracy, tuning and exclusion improvements that reduce false positives without weakening coverage, expanded visibility and analytics that accelerate investigation. Whether you are securing customer-facing web apps or managing WAF policies at scale, this session will bring you up to speed on what&#39;s new and how these improvements can simplify and strengthen your application protection strategy.</p>                  </div>                  <div style="height:14px;"></div>                  <div style="font-size:11px;font-weight:700;letter-spacing:.3px;">PRESENTERS</div>                  <div style="font-size:12px;line-height:18px;margin-top:6px;">Andrew Mathu                  </div>                </td>                <td valign="top" width="50%" style="background:#D9D9D9;padding:12px;">                  <div style="font-size:11px;font-weight:700;letter-spacing:.3px;">WHEN</div>                  <div style="font-size:12px;line-height:18px;margin-top:6px;font-weight:700;">Thursday August 27, 2026 at 11:00 AM                  </div>                  <div style="height:14px;"></div>                  <br>                  <div style="font-size:11px;font-weight:700;letter-spacing:.3px;">WHERE</div>                  <div style="font-size:12px;line-height:18px;margin-top:6px;">                    Teams Town Hall:                     <a href="https://aka.ms/WhatsNewinAzureWebApplicationFirewall/JoinNow">Click here to join</a>                  </div>                </td>              </tr>            </table>          </td>        </tr>        <tr>          <td style="padding:0 18px 12px 18px;font-size:12px;line-height:18px;">            To stay informed about future webinars and other events, join our Security Community at             <a href="https://aka.ms/SecurityCommunity">https://aka.ms/SecurityCommunity</a>.          </td>        </tr>        <tr>          <td style="padding:0 18px 18px 18px;font-size:12px;line-height:18px;">We hope you will join us!</td>        </tr> <tr>          <td style="padding:0 18px 18px 18px;font-size:12px;line-height:18px;">This event may be recorded and shared publicly with others, including Microsoft’s global customers, partners, employees, and service providers. The recording may include your name and any questions you submit to Q&A.</td>        </tr>      </table>    </td>  </tr></table></body></html>
+PRIORITY:5
+SEQUENCE:0
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+X-MICROSOFT-DISALLOW-COUNTER:FALSE
+X-MS-OLK-AUTOFILLLOCATION:FALSE
+X-MS-OLK-CONFTYPE:0
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+END:VALARM
+END:VEVENT
+END:VCALENDAR
