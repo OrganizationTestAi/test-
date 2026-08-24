@@ -8,8 +8,8 @@ name: Friday Multi-Repo Security Scan
 #  - push: automatic scan of this repo whenever code is pushed to main/dev
 on:
   schedule:
-    #- cron: "0 4 * * 5"   # Fri 04:00 UTC — adjust for your timezone
-    - cron: "*/5 * * * *"   # <-- uncomment for 5-min testing, comment out above
+    # - cron: "0 4 * * 5"   # Fri 04:00 UTC — commented out during testing
+    - cron: "*/5 * * * *"    # 5-min testing — GitHub's documented minimum interval
   workflow_dispatch:
     inputs:
       org:
@@ -151,12 +151,19 @@ jobs:
             echo "" >> $GITHUB_STEP_SUMMARY
           done
 
-      # Optional: notify a dedicated team channel.
-      # Uncomment and add SLACK_WEBHOOK_URL as a secret to enable.
-      # - name: Notify Slack
-      #   uses: slackapi/slack-github-action@v1.27.0
-      #   with:
-      #     payload: |
-      #       {"text": "Friday security scan complete. See workflow run for details."}
-      #   env:
-      #     SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      - name: Save summary as email body
+        run: cp "$GITHUB_STEP_SUMMARY" email-body.md
+
+      - name: Email the report
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ vars.EMAIL_SERVER }}     # e.g. smtp.gmail.com
+          server_port: ${{ vars.EMAIL_PORT }}           # e.g. 465
+          username: ${{ secrets.EMAIL_USERNAME }}
+          password: ${{ secrets.EMAIL_PASSWORD }}       # app password, not your login password
+          subject: "Friday Security Scan Report — ${{ github.run_id }}"
+          to: ${{ vars.EMAIL_TO }}                       # comma-separated recipient list
+          from: ${{ vars.EMAIL_FROM }}
+          convert_markdown: true
+          html_body: file://email-body.md
+          attachments: all-reports/**/*.json
