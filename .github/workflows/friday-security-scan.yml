@@ -1,0 +1,162 @@
+name: Friday Multi-Repo Security Scan
+
+# Triggers:
+#  - schedule: automatic, every Friday at 04:00 UTC
+#      (for testing, temporarily swap the cron line for "*/5 * * * *"
+#       to run every 5 minutes — GitHub's minimum interval)
+#  - workflow_dispatch: manual run from the Actions tab
+#  - push: automatic scan of this repo whenever code is pushed to main/dev
+on:
+  schedule:
+    - cron: "0 4 * * 5"   # Fri 04:00 UTC — adjust for your timezone
+    # - cron: "*/5 * * * *"   # <-- uncomment for 5-min testing, comment out above
+  workflow_dispatch:
+    inputs:
+      org:
+        description: "GitHub org/user to scan all repos+branches from. Leave blank to use ORG_NAME secret/var."
+        required: false
+        default: ""
+  push:
+    branches: [main, develop]
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.build-matrix.outputs.matrix }}
+    steps:
+      - name: List all repos and branches in the org
+        id: build-matrix
+        env:
+          GH_TOKEN: ${{ secrets.PROD_SCAN_TOKEN }}
+          ORG: ${{ inputs.org || vars.ORG_NAME }}
+        run: |
+          set -e
+          repos=$(gh repo list "$ORG" --limit 1000 --json nameWithOwner -q '.[].nameWithOwner')
+
+          echo "[" > matrix.json
+          first=true
+          for repo in $repos; do
+            branches=$(gh api "repos/$repo/branches" --paginate -q '.[].name')
+            for branch in $branches; do
+              [ "$first" = true ] && first=false || echo "," >> matrix.json
+              printf '{"repo":"%s","branch":"%s"}' "$repo" "$branch" >> matrix.json
+            done
+          done
+          echo "]" >> matrix.json
+
+          echo "matrix=$(jq -c . matrix.json)" >> "$GITHUB_OUTPUT"
+
+  scan:
+    needs: discover
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write   # needed to upload SARIF to the Security tab
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.discover.outputs.matrix) }}
+
+    steps:
+      - name: Checkout target repo/branch
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.branch }}
+          # PROD_SCAN_TOKEN = a PAT with read access to the org's repos,
+          # stored as an org/repo secret (required since these are separate repos).
+          token: ${{ secrets.PROD_SCAN_TOKEN }}
+          path: target-repo
+
+      - name: Run Trivy scan (SARIF, for Security tab)
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          scan-type: fs
+          scan-ref: target-repo
+          format: sarif
+          output: trivy-results-${{ strategy.job-index }}.sarif
+          severity: CRITICAL,HIGH
+          exit-code: "0"   # don't fail the job; report only
+
+      - name: Run Trivy scan (JSON, for file-level report)
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          scan-type: fs
+          scan-ref: target-repo
+          format: json
+          output: trivy-results-${{ strategy.job-index }}.json
+          severity: CRITICAL,HIGH
+          exit-code: "0"
+
+      - name: Upload SARIF to Security tab
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: trivy-results-${{ strategy.job-index }}.sarif
+          category: ${{ matrix.repo }}@${{ matrix.branch }}
+
+      - name: Build per-file findings table
+        run: |
+          echo "repo=${{ matrix.repo }}@${{ matrix.branch }}" > repo-name-${{ strategy.job-index }}.txt
+          jq -r '
+            .Results[]? | select(.Vulnerabilities != null) |
+            .Target as $file |
+            .Vulnerabilities[] |
+            [$file, .Severity, .PkgName, .InstalledVersion, .VulnerabilityID] | @tsv
+          ' trivy-results-${{ strategy.job-index }}.json > file-findings-${{ strategy.job-index }}.tsv || true
+
+      - name: Upload scan report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: scan-report-${{ strategy.job-index }}
+          path: |
+            trivy-results-${{ strategy.job-index }}.sarif
+            trivy-results-${{ strategy.job-index }}.json
+            file-findings-${{ strategy.job-index }}.tsv
+            repo-name-${{ strategy.job-index }}.txt
+          retention-days: 30
+
+  report:
+    needs: scan
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all reports
+        uses: actions/download-artifact@v4
+        with:
+          path: all-reports
+
+      - name: Build file-level summary
+        run: |
+          echo "## Friday Security Scan Report — $(date -u +%Y-%m-%d)" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          for dir in all-reports/scan-report-*; do
+            [ -d "$dir" ] || continue
+            repo_file=$(ls "$dir"/repo-name-*.txt 2>/dev/null | head -n1)
+            findings_file=$(ls "$dir"/file-findings-*.tsv 2>/dev/null | head -n1)
+            repo_name="unknown-repo"
+            [ -f "$repo_file" ] && repo_name=$(cut -d= -f2 "$repo_file")
+
+            echo "### $repo_name" >> $GITHUB_STEP_SUMMARY
+            if [ -s "$findings_file" ]; then
+              echo "" >> $GITHUB_STEP_SUMMARY
+              echo "| File | Severity | Package | Version | CVE |" >> $GITHUB_STEP_SUMMARY
+              echo "|------|----------|---------|---------|-----|" >> $GITHUB_STEP_SUMMARY
+              awk -F'\t' '{printf "| %s | %s | %s | %s | %s |\n", $1,$2,$3,$4,$5}' "$findings_file" >> $GITHUB_STEP_SUMMARY
+            else
+              echo "" >> $GITHUB_STEP_SUMMARY
+              echo "No CRITICAL/HIGH findings." >> $GITHUB_STEP_SUMMARY
+            fi
+            echo "" >> $GITHUB_STEP_SUMMARY
+          done
+
+      # Optional: notify a dedicated team channel.
+      # Uncomment and add SLACK_WEBHOOK_URL as a secret to enable.
+      # - name: Notify Slack
+      #   uses: slackapi/slack-github-action@v1.27.0
+      #   with:
+      #     payload: |
+      #       {"text": "Friday security scan complete. See workflow run for details."}
+      #   env:
+      #     SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
