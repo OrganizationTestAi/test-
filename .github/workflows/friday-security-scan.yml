@@ -9,7 +9,7 @@ name: Friday Multi-Repo Security Scan
 on:
   schedule:
     #- cron: "0 4 * * 5"   # Fri 04:00 UTC — adjust for your timezone
-    - cron: "*/3 * * * *"   # <-- uncomment for 3-min testing, comment out above
+    - cron: "*/5 * * * *"   # <-- uncomment for 5-min testing, comment out above
   workflow_dispatch:
     inputs:
       org:
