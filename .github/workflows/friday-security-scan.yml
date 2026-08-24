@@ -70,7 +70,7 @@ jobs:
           path: target-repo
 
       - name: Run Trivy scan (SARIF, for Security tab)
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: target-repo
@@ -80,7 +80,7 @@ jobs:
           exit-code: "0"   # don't fail the job; report only
 
       - name: Run Trivy scan (JSON, for file-level report)
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: target-repo
