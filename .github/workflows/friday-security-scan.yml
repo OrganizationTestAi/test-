@@ -126,11 +126,13 @@ jobs:
         with:
           path: all-reports
 
-      - name: Build file-level summary
+      - name: Build issues-only summary
+        id: findings
         run: |
-          echo "## Friday Security Scan Report — $(date -u +%Y-%m-%d)" >> $GITHUB_STEP_SUMMARY
+          echo "## Friday Security Scan — Issues Found ($(date -u +%Y-%m-%d))" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
+          total=0
           for dir in all-reports/scan-report-*; do
             [ -d "$dir" ] || continue
             repo_file=$(ls "$dir"/repo-name-*.txt 2>/dev/null | head -n1)
@@ -138,30 +140,38 @@ jobs:
             repo_name="unknown-repo"
             [ -f "$repo_file" ] && repo_name=$(cut -d= -f2 "$repo_file")
 
-            echo "### $repo_name" >> $GITHUB_STEP_SUMMARY
             if [ -s "$findings_file" ]; then
+              count=$(wc -l < "$findings_file")
+              total=$((total + count))
+              echo "### $repo_name — $count finding(s)" >> $GITHUB_STEP_SUMMARY
               echo "" >> $GITHUB_STEP_SUMMARY
               echo "| File | Severity | Package | Version | CVE |" >> $GITHUB_STEP_SUMMARY
               echo "|------|----------|---------|---------|-----|" >> $GITHUB_STEP_SUMMARY
               awk -F'\t' '{printf "| %s | %s | %s | %s | %s |\n", $1,$2,$3,$4,$5}' "$findings_file" >> $GITHUB_STEP_SUMMARY
-            else
               echo "" >> $GITHUB_STEP_SUMMARY
-              echo "No CRITICAL/HIGH findings." >> $GITHUB_STEP_SUMMARY
             fi
-            echo "" >> $GITHUB_STEP_SUMMARY
+            # repos/branches with zero findings are skipped entirely — not listed
           done
 
+          if [ "$total" -eq 0 ]; then
+            echo "No CRITICAL/HIGH findings across any scanned repo/branch." >> $GITHUB_STEP_SUMMARY
+          fi
+
+          echo "total=$total" >> "$GITHUB_OUTPUT"
+
       - name: Save summary as email body
+        if: steps.findings.outputs.total != '0'
         run: cp "$GITHUB_STEP_SUMMARY" email-body.md
 
-      - name: Email the report
+      - name: Email the report (only if issues found)
+        if: steps.findings.outputs.total != '0'
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: ${{ vars.EMAIL_SERVER }}     # e.g. smtp.gmail.com
           server_port: ${{ vars.EMAIL_PORT }}           # e.g. 465
           username: ${{ secrets.EMAIL_USERNAME }}
           password: ${{ secrets.EMAIL_PASSWORD }}       # app password, not your login password
-          subject: "Friday Security Scan Report — ${{ github.run_id }}"
+          subject: "⚠️ Security Scan — ${{ steps.findings.outputs.total }} issue(s) found — ${{ github.run_id }}"
           to: ${{ vars.EMAIL_TO }}                       # comma-separated recipient list
           from: ${{ vars.EMAIL_FROM }}
           convert_markdown: true
